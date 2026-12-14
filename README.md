@@ -39,7 +39,36 @@
 ### Step 12: 
   Stop
 # Program:
+#include<stdio.h>
+void swapv(int x,int y)
+{
+int temp;
+temp=x;
+x=y;
+y=temp;
+printf("After swapping (Call by Value): a=%d b=%d\n",x,y);
+}
+void swapr(int *x,int *y)
+{
+int temp;
+temp=*x;
+*x=*y;
+*y=temp;
+}
+int main()
+{
+int a=10,b=20;
+printf("Before swapping (Call by Value): a=%d b=%d\n",a,b);
+swapv(a,b);
+printf("After function call: a=%d b=%d\n",a,b);
+printf("Before swapping (Call by Reference): a=%d b=%d\n",a,b);
+swapr(&a,&b);
+printf("After swapping (Call by Reference): a=%d b=%d\n",a,b);
+return 0;
+}
 # Output:
+<img width="1920" height="1080" alt="{1AFD161C-DC3C-4B0C-B324-707A18468D90}" src="https://github.com/user-attachments/assets/171d5427-e112-4479-be83-294609be85a1" />
+
 # Result: 
   Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -77,7 +106,29 @@
 ### Step 10:
   Stop
 # Program:
+#include<stdio.h>
+int fibo(int x)
+{
+if(x==0 || x==1)
+return x;
+else
+return fibo(x-1)+fibo(x-2);
+}
+int main()
+{
+int n,i;
+printf("Enter the number of terms: ");
+scanf("%d",&n);
+printf("Fibonacci series: ");
+for(i=0;i<n;i++)
+{
+printf("%d ",fibo(i));
+}
+return 0;
+}
 # Output:
+<img width="1920" height="1080" alt="{3F98D7C7-A40E-4FC9-8785-01157989BB24}" src="https://github.com/user-attachments/assets/64e46e3b-591d-4d1f-b4bc-9388b0d15131" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -119,7 +170,28 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 12:
   Stop
 # Program:
+#include<stdio.h>
+void printSeries(int l,int u)
+{
+if(l>u)
+return;
+printf("%d ",l);
+printSeries(l+2,u);
+}
+int main()
+{
+int l,u;
+printf("Enter lower limit: ");
+scanf("%d",&l);
+printf("Enter upper limit: ");
+scanf("%d",&u);
+printf("Series: ");
+printSeries(l,u);
+return 0;
+}
 # Output:
+<img width="1920" height="1080" alt="{D7DEF3C1-6470-48C6-A0E9-457976D7B52A}" src="https://github.com/user-attachments/assets/ed49ecbf-4e0a-4232-a63e-6b96a90927e3" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -161,7 +233,34 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 11:
   Stop
 # Program:
+#include<stdio.h>
+#include<stdlib.h>
+int main()
+{
+int n,i,sum=0;
+int *ptr;
+printf("Enter the number of elements: ");
+scanf("%d",&n);
+ptr=(int*)calloc(n,sizeof(int));
+if(ptr==NULL)
+{
+printf("Memory not allocated");
+return 0;
+}
+printf("Enter %d integers: ",n);
+for(i=0;i<n;i++)
+{
+scanf("%d",&ptr[i]);
+sum=sum+ptr[i];
+}
+printf("Sum = %d",sum);
+free(ptr);
+return 0;
+}
 # Output:
+
+<img width="1920" height="1080" alt="{00516154-DBCE-4BCF-8069-AF77D27DC2EC}" src="https://github.com/user-attachments/assets/0d929b8e-fb74-4c1c-8d15-fdd317d97610" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -197,6 +296,31 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 10:
   Stop
 # Program:
+#include<stdio.h>
+void display(int a[],int n)
+{
+int i;
+printf("Array elements are: ");
+for(i=0;i<n;i++)
+{
+printf("%d ",a[i]);
+}
+}
+int main()
+{
+int a[100],n,i;
+printf("Enter the number of elements: ");
+scanf("%d",&n);
+printf("Enter the elements: ");
+for(i=0;i<n;i++)
+{
+scanf("%d",&a[i]);
+}
+display(a,n);
+return 0;
+}
 # Output:
+<img width="1920" height="1080" alt="{DF737138-66C2-4227-A96A-055BE3BF0329}" src="https://github.com/user-attachments/assets/3e3d1526-1459-420c-a620-0e61a88bf1cc" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
